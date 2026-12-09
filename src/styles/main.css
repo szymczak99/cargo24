@@ -1,0 +1,94 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+:root {
+	--main-red: #d4192d;
+	--bg-a: #272727;
+	--bg-b: #1c1c1c;
+	--bg-c: #101010;
+	--nav-height: 50px;
+	--box-bg: #212121;
+	--box-border: #454545;
+}
+
+.hii {
+	font-family: "HeadingFont";
+	color: var(--main-red);
+	font-size: 20px;
+	/* letter-spacing: 2px; */
+	text-transform: uppercase;
+}
+
+body {
+	width: 100vw;
+	height: 100vh;
+	padding-top: var(--nav-height);
+	background: radial-gradient(
+		ellipse 35% 64% at 44% 50%,
+		#272727 0%,
+		#1c1c1c 50.5%,
+		#101010 100%
+	);
+}
+
+/* Navigation + Hero Image*/
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 50px;
+	background-color: #1b1b1b;
+	box-shadow: 0 2px 15px rgba(212, 25, 45, 50%);
+}
+.logo {
+	width: auto;
+	height: 100%;
+}
+
+.hero {
+	position: fixed;
+	bottom: -30px;
+	right: 0;
+	width: 100%;
+	height: 273px;
+	background-image: url("/hero-car-alfa.webp");
+	background-size: 485px auto;
+	background-position: right center;
+	background-repeat: no-repeat;
+	pointer-events: none
+}
+
+section {
+	width: 100vw;
+	min-height: 100svh;
+}
+
+/* Fonts */
+@font-face {
+	font-family: "ContentFont";
+	src: url("/fonts/inter-latin-400.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
+	font-family: "ContentFontBold";
+	src: url("/fonts/inter-latin-800.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "HeadingFont";
+	src: url("/fonts/HeadingFont.woff2") format("woff2");
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
