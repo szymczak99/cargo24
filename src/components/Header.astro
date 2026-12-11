@@ -1,7 +1,173 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-black-mini.png';
+import logo from '../assets/images/logo.webp';
+import Phone from '../assets/icons/phone.svg'
+import Menu from '../assets/icons/menu.svg'
+
+const links = [
+    { href: '#about', label: 'O nas' },
+    { href: '#offer', label: 'Oferta' },
+    { href: '#partnership', label: 'Współpraca' },
+    { href: '#faq', label: 'FAQ' },
+    { href: '#contact', label: 'Kontakt' },
+]
 ---
 <header>
-<Image src={logo} alt="Logo" class="logo"/>
+    
+<nav class="wrapper flex">
+    <Image src={logo} alt="Logo" class="logo"/>
+    <div class="nav-links">
+        <ul class="flex">
+        {links.map(link => (
+            <li class="flex desktop-link"><a class="flex" href={link.href}>{link.label}</a></li>
+        ))}
+        </ul>
+    </div>
+    <div class="nav-buttons">
+        <button class="phone"><Phone width={24} height={24} fill="currentColor" /></button>
+        <button class="mobile-menu"><Menu width={24} height={24} fill="currentColor" /></button>
+    </div>
+    
+</nav>
 </header>
+<nav class="mobile-nav">
+    <ul class="flex">
+        {links.map(link => (
+            <li class="flex mobile-link"><a class="flex" href={link.href}>{link.label}</a></li>
+        ))}
+    </ul>
+</nav>
+
+<style>
+
+    header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: var(--nav-height);
+	padding: 0 2.5vw;
+	background-color: #1b1b1b;
+	box-shadow: 0 2px 15px rgba(212, 25, 45, 50%);
+    z-index: 100;
+    }
+
+    nav{
+    justify-content: space-between;
+    }
+
+    .mobile-nav{
+        position: absolute;
+        top: var(--nav-height);
+        right: 0;
+        width: 60vw;
+        height: auto;
+        border-left: 1px solid var(--box-border);
+        border-bottom: 1px solid var(--box-border);
+        background-color: var(--box-bg);
+        z-index: 110;
+    }
+    .mobile-nav .flex{
+        flex-direction: column;
+    }
+    .mobile-nav li{
+        width: 100%;
+    }
+    .mobile-nav li a{
+        padding: 1em 0;
+    }
+
+
+    .logo {
+	width: auto;
+	height: 100%;
+    cursor: pointer;
+    }
+
+    nav, .nav-links, .nav-links li, .nav-links ul, .nav-buttons, .nav-buttons button {
+        height: 100%;
+    }
+
+    nav li {
+        /* width: 100%; */
+        list-style: none;
+        transition: box-shadow .2s;
+    }
+
+    .nav-links {
+        display: none;
+    }
+    .nav-buttons{
+        height: 100%;
+    }
+
+    nav li a {
+        font-family: "Inter";
+        width: 100%;
+        text-decoration: none;
+        color: var(--text-color);
+        transition: all .35s ease;
+    }
+    nav li.desktop-link a {
+        align-self: stretch;
+        padding: 0 var(--nav-links-space);
+    }
+
+    nav li:hover, nav button:hover, .mobile-nav li:active{
+        box-shadow: inset 0 0 1rem #000;
+
+    }
+
+    nav li:hover a {
+        transform: scale(0.9);
+    }
+
+    button{
+        height: 100%;
+        padding: 0 1em;
+        border: none;
+        background: none;
+        color: var(--text-color);
+        transition: color .35s ease;
+    }
+
+    button:last-child {
+        margin-left: 1em;
+    }
+    button:active, nav li.desktop-link:active a {
+        color: var(--main-red);
+        transition: none; 
+    }
+
+/* Media Queries */
+
+    @media (min-width: 576px) {
+        :root {
+            --nav-height: 60px;
+        }
+    }
+
+    @media (min-width: 670px) {
+        .nav-links {
+        display: block;
+        }
+        .mobile-menu{
+            display: none;
+        }
+        .mobile-nav{
+            display: none;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        :root {
+            --nav-height: 70px;
+        }
+    }
+    @media (min-width: 1600px) {
+        .nav-links{
+            font-size: 1.1rem;
+        }
+    }
+    
+</style>
