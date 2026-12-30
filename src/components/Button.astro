@@ -1,0 +1,33 @@
+---
+interface Props {
+    variant?: 'primary' | 'secondary';
+    type?: 'button' | 'submit' | 'reset'; // natywny type buttona
+    href?: string;                        // jeśli chcesz link stylowany jak button
+    class?: string;
+}
+
+const {
+    variant = 'primary',
+    type = 'button',
+    href,
+    class: className, //alias przy restrukturyzacji
+    ...rest
+} = Astro.props;
+
+const classes = [
+    'btn',
+    `btn--${variant}`,
+    className,
+];
+
+---
+
+{href ? (
+    <a href={href} class:list={classes} {...rest}>
+        <slot />
+    </a>
+) : (
+    <button type={type} class:list={classes} {...rest}>
+        <slot />
+    </button>
+)}

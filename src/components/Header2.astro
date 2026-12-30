@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.webp';
+import Phone from '../assets/icons/phone.svg'
+import Menu from '../assets/icons/menu.svg'
+import Button from './Button.astro'
+
+const links = [
+    { href: '#about', label: 'O nas' },
+    { href: '#offer', label: 'Oferta' },
+    { href: '#partnership', label: 'Współpraca' },
+    { href: '#faq', label: 'FAQ' },
+    { href: '#contact', label: 'Kontakt' },
+]
+---
+
+<header class="flex">
+<nav class="wrapper flex desktop" aria-label="Główna nawigacja">
+    <a href="/" aria-label="Strona główna Cargo24">
+        <Image src={logo} alt="" />
+    </a>
+    
+    
+    <ul class="flex">
+        {links.map(link => (
+            <li ><a class="flex" href={link.href}>{link.label}</a></li>
+        ))}
+    </ul>
+    
+    
+    <div class="nav-buttons flex">
+
+
+        <Button href="tel:+48123456789"><Phone width={16} height={16} fill="currentColor" aria-hidden="true" /></Button>
+        <!-- <a href="tel:+48123456789" class="flex" aria-label="Zadzwoń do nas">
+                <Phone width={24} height={24} fill="currentColor" aria-hidden="true" />
+                <span>+48123456789</span>
+            </a> -->
+        <button type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Otwórz menu" class="mobile-menu">
+            <Menu width={24} height={24} fill="currentColor" />
+        </button>
+    </div>
+    
+</nav>
+</header>
+
+<style>
+
+    header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: var(--nav-height);
+	padding: 0 0 0 2.5vw ;
+	background-color: #1b1b1b;
+	box-shadow: 0 2px 15px rgba(212, 25, 45, 50%);
+    z-index: 100;
+    }
+    
+    .flex {
+        align-items: stretch;
+    }
+
+    .desktop {
+        width: 100%;
+        justify-content: space-between;
+         gap: 1rem;
+    }
+    
+    .desktop ul a {
+        height: 100%;
+        align-items: center;
+        padding: 0 var(--nav-links-space);
+        color: var(--text-color);
+    }
+
+    .desktop ul {
+        margin-left: auto;
+        display: none;
+    }
+
+    img {
+        height: 100%;
+        width: auto;
+    }
+
+    li {
+        list-style: none;
+    }
+
+    .nav-buttons a{
+        padding: 0.75em;
+        align-self: center;
+    }
+    .nav-buttons span {
+        display: none;
+    }
+
+    /* Media Queries */
+
+    @media (min-width: 576px) {
+        :root {
+            --nav-height: 70px;
+        }
+        .nav-buttons span {
+        display: inline;
+    }
+
+    }
+
+    @media (min-width: 800px) {
+        .desktop ul {
+            display: flex;
+        }
+        .mobile-menu{
+            display: none;
+        }
+    }
+
+    @media (min-width: 1200px) {
+        :root {
+            --nav-height: 70px;
+        }
+    }
+    @media (min-width: 1600px) {
+
+    }
+
+</style>
